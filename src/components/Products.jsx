@@ -1,7 +1,8 @@
 import products from '../data/products.json';
-import ProductSlider3D from './ProductSlider3D.jsx';
-import RisingHeadline from './RisingHeadline.jsx';
-import BlobButton from './BlobButton.jsx';
+import ProductScrollSequence from './ProductScrollSequence.jsx';
+import RollingProductGrid from './CategoryScrollCards.jsx';
+import EditorialHeadline from './EditorialHeadline.jsx';
+import ActionButton from './ActionButton.jsx';
 
 const TITLE_LINES = [
   ['Explore', 'Our'],
@@ -9,20 +10,20 @@ const TITLE_LINES = [
   ['of', 'Home', 'Textiles'],
 ];
 
-export default function Products({ onEnquire, onBespoke }) {
+export default function Products({ onBespoke, detailScroll = false }) {
   return (
-    <section id="products" className="section products" data-header-theme="light" data-rise-scope="products" aria-labelledby="products-title">
+    <section id="products" className="section products" data-header-theme="light" aria-labelledby="products-title">
       <div className="container">
         <header className="products__head">
           <div className="products__head-main">
-            <p className="eyebrow rise-meta">
+            <p className="eyebrow">
               <span className="eyebrow__num">03</span>
               <span>Products</span>
             </p>
-            <RisingHeadline as="h2" id="products-title" className="products__title" lines={TITLE_LINES} />
+            <EditorialHeadline as="h2" id="products-title" className="products__title" lines={TITLE_LINES} />
           </div>
 
-          <div className="products__aside rise-meta" style={{ '--meta-delay': '380ms' }}>
+          <div className="products__aside">
             <p className="products__count">
               <strong>08</strong>
               <span>Collections</span>
@@ -34,9 +35,11 @@ export default function Products({ onEnquire, onBespoke }) {
           </div>
         </header>
 
-        <ProductSlider3D items={products} onEnquire={onEnquire} />
+        {detailScroll ? <ProductScrollSequence items={products} /> : <RollingProductGrid items={products} />}
+      </div>
 
-        <aside className="bespoke" aria-labelledby="bespoke-title">
+      <div className="container">
+        <aside className="bespoke reveal-on-scroll motion-card" aria-labelledby="bespoke-title">
           <div className="bespoke__copy">
             <p className="bespoke__eyebrow">Bespoke Manufacturing</p>
             <h3 className="bespoke__title" id="bespoke-title">
@@ -47,9 +50,9 @@ export default function Products({ onEnquire, onBespoke }) {
               design team works with you to create unique products tailored to your specifications.
             </p>
           </div>
-          <BlobButton className="bespoke__btn" onClick={onBespoke}>
-            Request a Quote <span aria-hidden="true">→</span>
-          </BlobButton>
+          <ActionButton className="bespoke__btn" onClick={onBespoke}>
+            Request a Quote
+          </ActionButton>
         </aside>
       </div>
     </section>

@@ -12,7 +12,8 @@
       "Runners",
       "Napkins",
       "Placemats"
-    ]
+    ],
+    "description": "Table Linens bring together tablecloths, runners, napkins and placemats for home dining. The collection covers both the table covering and the smaller pieces used at each place setting."
   },
   {
     "src": "products/product-03.jpg",
@@ -27,7 +28,8 @@
       "Aprons",
       "Oven Mitts",
       "Pot Holders"
-    ]
+    ],
+    "description": "Kitchen Linens include towels, aprons, oven mitts and pot holders. The collection brings together everyday kitchen textiles for preparation, cooking and handling hot cookware."
   },
   {
     "src": "products/product-01.jpg",
@@ -41,7 +43,8 @@
       "Cushion Covers",
       "Throws",
       "Decorative Linens"
-    ]
+    ],
+    "description": "The Living collection includes cushion covers, throws and decorative linens for living spaces. These pieces add textile layers to seating and other areas around the home."
   },
   {
     "src": "products/product-04.jpg",
@@ -56,7 +59,8 @@
       "Flat Sheets",
       "Pillow Shams",
       "Decoratives"
-    ]
+    ],
+    "description": "Bed Linens include duvet covers, flat sheets, pillow shams and decorative pieces. The collection brings together the textile layers used to dress a bed."
   },
   {
     "src": "products/product-05.jpg",
@@ -70,7 +74,8 @@
       "Outdoor Cushions",
       "Patio Throws",
       "Picnic Linen"
-    ]
+    ],
+    "description": "The Outdoors collection includes outdoor cushions, patio throws and picnic linen. It covers textile pieces for outdoor seating and dining."
   },
   {
     "src": "products/product-06.jpg",
@@ -84,7 +89,8 @@
       "Organic Cotton",
       "Recycled Cotton",
       "Eco Dyed Linen"
-    ]
+    ],
+    "description": "Sustainable Products include organic cotton, recycled cotton and eco dyed linen. The collection brings together these fibre and dyeing options for textile projects."
   },
   {
     "src": "products/product-07.jpg",
@@ -98,7 +104,8 @@
       "Kids Bedding",
       "Play Mats",
       "Pet Throws"
-    ]
+    ],
+    "description": "Kids & Pets includes kids bedding, play mats and pet throws. The collection covers textiles for children’s spaces, play areas and places where pets rest."
   },
   {
     "src": "products/product-08.jpg",
@@ -112,6 +119,7 @@
       "Tote Bags",
       "Laundry Bags",
       "Storage Bags"
-    ]
+    ],
+    "description": "Bags include tote bags, laundry bags and storage bags. The collection covers textile carry and storage pieces for use around the home."
   }
 ]

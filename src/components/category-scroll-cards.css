@@ -1,0 +1,23 @@
+.rolling-grid { position: relative; width: 100%; height: 320vh; margin: 0; color: var(--charcoal); }
+.rolling-grid__pin { position: sticky; top: 0; width: 100%; height: 100vh; overflow: hidden; perspective: 1600px; touch-action: pan-y; cursor: grab; user-select: none; }
+.rolling-grid__pin:active { cursor: grabbing; }
+.rolling-grid__pin:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -3px; }
+.rolling-grid__ring { position: absolute; left: 50%; top: 54%; transform-style: preserve-3d; }
+.rolling-grid__card { position: absolute; top: 0; left: 0; display: flex; align-items: flex-end; justify-content: center; width: min(190px, 21vw, 22vh); height: min(275.5px, 30.45vw, 31.9vh); padding: 0 6px 16px; overflow: hidden; border-radius: 999px 999px 14px 14px; background: #e8e3da; color: #f7f4ee; text-align: center; text-decoration: none; transform: translate(-50%, -50%); backface-visibility: visible; }
+.rolling-grid__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rolling-grid__card::before { position: absolute; inset: 60% 0 0; content: ''; background: linear-gradient(0deg, rgba(18,19,19,.82), transparent); pointer-events: none; }
+.rolling-grid__card::after { position: absolute; inset: 0; content: ''; background-image: repeating-linear-gradient(0deg, #00000008 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, #ffffff0a 0 2px, transparent 2px 5px); pointer-events: none; }
+.rolling-grid__number, .rolling-grid__name { position: relative; z-index: 1; }
+.rolling-grid__number { position: absolute; top: 14px; left: 0; right: 0; margin: auto; width: max-content; font: 500 11px/1 var(--font-sans); text-shadow: 0 1px 3px #121313; }
+.rolling-grid__name { font: 400 clamp(14px, 1.6vw, 20px)/1.1 var(--font-display); }
+.rolling-grid__card.is-back :is(.rolling-grid__number, .rolling-grid__name) { visibility: hidden; }
+.rolling-grid__card:focus-visible { outline: 2px solid #f7f4ee; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) {
+  .rolling-grid { height: auto; }
+  .rolling-grid__pin { position: relative; height: auto; overflow: visible; perspective: none; cursor: auto; touch-action: auto; }
+  .rolling-grid__ring { position: static; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; gap: 18px; padding: 48px var(--gutter); }
+  .rolling-grid__card { position: relative; top: auto; left: auto; width: 100%; max-width: 190px; height: auto; aspect-ratio: 1 / 1.45; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .rolling-grid__ring { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}

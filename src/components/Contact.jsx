@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { COMPANY, ENQUIRY_TYPES, OFFICES } from '../data/site.js';
-import RisingHeadline from './RisingHeadline.jsx';
-import BlobButton from './BlobButton.jsx';
+import EditorialHeadline from './EditorialHeadline.jsx';
+import ActionButton from './ActionButton.jsx';
 
 const TITLE_LINES = [["Let's", 'Start', 'a'], [{ w: 'Conversation', em: true }]];
 const EMPTY_FORM = { name: '', phone: '', email: '', company: '', enquiryType: '', message: '' };
@@ -96,32 +96,32 @@ export default function Contact({ enquiry }) {
   const hasErrors = Boolean(errors.email || errors.message);
 
   return (
-    <section id="contact" className="section contact" data-header-theme="light" data-rise-scope="contact" aria-labelledby="contact-title">
+    <section id="contact" className="section contact" data-header-theme="light" aria-labelledby="contact-title">
       <div className="container contact__grid">
         <div className="contact__intro">
-          <p className="eyebrow rise-meta">
+          <p className="eyebrow">
             <span className="eyebrow__num">07</span>
             <span>Get In Touch</span>
           </p>
 
-          <RisingHeadline as="h2" id="contact-title" className="contact__title" lines={TITLE_LINES} />
+          <EditorialHeadline as="h2" id="contact-title" className="contact__title" lines={TITLE_LINES} />
 
-          <p className="contact__lead rise-meta" style={{ '--meta-delay': '300ms' }}>
+          <p className="contact__lead">
             Contact Us to Explore
             <br />
             Our Textile Collections
           </p>
 
-          <p className="contact__note rise-meta" style={{ '--meta-delay': '360ms' }}>
+          <p className="contact__note">
             For bulk orders, private label, and export enquiries — please mention your country of destination and
             product requirements in your message. We serve buyers across USA, Europe, Australia, Japan, and more.
           </p>
 
-          <div className="contact__block rise-meta" style={{ '--meta-delay': '440ms' }}>
+          <div className="contact__block">
             <h3 className="contact__sub">Our Offices</h3>
             <div className="offices">
               {OFFICES.map((office) => (
-                <div className="office" key={office.label}>
+                <div className="office reveal-on-scroll motion-card" key={office.label}>
                   <p className="office__label">{office.label}</p>
                   <address className="office__address">
                     {office.lines.map((line, index) => (
@@ -136,7 +136,7 @@ export default function Contact({ enquiry }) {
             </div>
           </div>
 
-          <dl className="contact__channels rise-meta" style={{ '--meta-delay': '520ms' }}>
+          <dl className="contact__channels">
             <div className="channel">
               <dt>Telephone</dt>
               <dd>
@@ -154,7 +154,7 @@ export default function Contact({ enquiry }) {
           </dl>
         </div>
 
-        <div className="contact__form-panel rise-meta" style={{ '--meta-delay': '400ms' }}>
+        <div className="contact__form-panel reveal-on-scroll motion-card">
           <h3 className="form__title">Send Us a Message</h3>
 
           <form className="enquiry-form" noValidate onSubmit={handleSubmit}>
@@ -274,9 +274,9 @@ export default function Contact({ enquiry }) {
             </div>
 
             <div className="form__actions">
-              <BlobButton type="submit" className="form__submit">
-                Send Message <span aria-hidden="true">→</span>
-              </BlobButton>
+              <ActionButton type="submit" className="form__submit">
+                Send Message
+              </ActionButton>
               <p className={`form__status${status && hasErrors ? ' is-error' : ''}`} role="status" aria-live="polite">
                 {status}
               </p>

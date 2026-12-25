@@ -1,0 +1,330 @@
+{
+  "careers": {
+    "heading": [
+      {
+        "tag": "h1",
+        "text": "Build Your Career with Prem Textiles"
+      }
+    ],
+    "sections": [
+      {
+        "name": "careers-intro",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Why Join Us"
+          },
+          {
+            "tag": "h2",
+            "text": "One of South India's Fastest Growing Textile Companies"
+          },
+          {
+            "tag": "p",
+            "text": "Driven by quality, innovation, and trust — Prem Textiles International is a place where your talent meets purpose. We are a global exporter with the heart of a family-run enterprise."
+          },
+          {
+            "tag": "p",
+            "text": "Join a team of passionate professionals who are proud of every thread they produce. Here, every role matters — from the design studio to the shopfloor, from quality control to international sales."
+          }
+        ]
+      },
+      {
+        "name": "careers-pillars",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Why Prem Textiles International"
+          },
+          {
+            "tag": "h2",
+            "text": "Life at Prem Textiles"
+          },
+          {
+            "tag": "p",
+            "text": "We believe great products come from great people. At Prem Textiles, we invest in our people as much as we invest in our machinery."
+          },
+          {
+            "tag": "h3",
+            "text": "Growth & Learning"
+          },
+          {
+            "tag": "p",
+            "text": "Continuous learning opportunities and structured career growth pathways. We invest in training programs, skill development workshops, and international exposure that help you grow alongside the company."
+          },
+          {
+            "tag": "h3",
+            "text": "World-Class Facilities"
+          },
+          {
+            "tag": "p",
+            "text": "Work with state-of-the-art Itema, Tajima, Barudan, Epson, and Menzel machinery. Our modern production environment is designed for precision, safety, and efficiency."
+          },
+          {
+            "tag": "h3",
+            "text": "Global Exposure"
+          },
+          {
+            "tag": "p",
+            "text": "Work with clients from 15 countries across the USA, Europe, Australia, and Japan. Our international partnerships give you a global perspective and exposure that few textile companies can offer."
+          },
+          {
+            "tag": "h3",
+            "text": "Employee Wellness"
+          },
+          {
+            "tag": "p",
+            "text": "We care about our people's wellbeing. Regular medical camps, medicine kits, a supportive work culture, and community initiatives reflect our commitment to every member of our Prem family."
+          },
+          {
+            "tag": "h3",
+            "text": "Heritage & Purpose"
+          },
+          {
+            "tag": "p",
+            "text": "Be part of a company with 47+ years of history, a strong ethical foundation, and a clear vision for the future. Our work creates real impact — for our clients, communities, and the planet."
+          },
+          {
+            "tag": "h3",
+            "text": "Inclusive Culture"
+          },
+          {
+            "tag": "p",
+            "text": "We celebrate diversity and value every voice. Our inclusive workplace fosters collaboration, creativity, and a shared sense of pride in the products we create for the world."
+          }
+        ]
+      },
+      {
+        "name": "section--dark",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Opportunities"
+          },
+          {
+            "tag": "h2",
+            "text": "We're Hiring Across Departments"
+          },
+          {
+            "tag": "h4",
+            "text": "Design & Product Development"
+          },
+          {
+            "tag": "p",
+            "text": "Pattern designers, textile designers, CAD operators, colorists"
+          },
+          {
+            "tag": "h4",
+            "text": "Production & Manufacturing"
+          },
+          {
+            "tag": "p",
+            "text": "Machine operators, supervisors, technicians, quality inspectors"
+          },
+          {
+            "tag": "h4",
+            "text": "Quality Control"
+          },
+          {
+            "tag": "p",
+            "text": "QA managers, fabric inspectors, compliance officers"
+          },
+          {
+            "tag": "h4",
+            "text": "Sales & Export"
+          },
+          {
+            "tag": "p",
+            "text": "Export managers, business development, client relations"
+          },
+          {
+            "tag": "h4",
+            "text": "Supply Chain & Logistics"
+          },
+          {
+            "tag": "p",
+            "text": "Procurement, warehouse management, dispatch planning"
+          },
+          {
+            "tag": "h4",
+            "text": "Management & Admin"
+          },
+          {
+            "tag": "p",
+            "text": "HR, finance, operations management, IT support"
+          }
+        ]
+      },
+      {
+        "name": "careers-apply",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Ready to Join?"
+          },
+          {
+            "tag": "h2",
+            "text": "Start Your Journey with Prem Textiles"
+          },
+          {
+            "tag": "p",
+            "text": "Send us your application and tell us what you bring to the table. We are always looking for passionate, skilled, and motivated individuals to join our growing team."
+          },
+          {
+            "tag": "p",
+            "text": "Or email your CV to info@premtextile.com"
+          }
+        ]
+      }
+    ]
+  },
+  "clientele": {
+    "heading": [
+      {
+        "tag": "h1",
+        "text": "Clientele"
+      },
+      {
+        "tag": "p",
+        "text": "Long-term textile programs for international retailers, importers, and home furnishing brands."
+      }
+    ],
+    "sections": [
+      {
+        "name": "clientele-globe",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Global Reach"
+          },
+          {
+            "tag": "h2",
+            "text": "Trusted by Clients Across the Globe"
+          },
+          {
+            "tag": "p",
+            "text": "Prem Textiles International partners with retailers, importers, and home furnishing brands across established global markets, delivering reliable quality from Karur to the world."
+          },
+          {
+            "tag": "p",
+            "text": "Programs shaped for regional buying calendars, compliance needs, and product preferences."
+          }
+        ]
+      },
+      {
+        "name": "clients-logos-section",
+        "blocks": [
+          {
+            "tag": "label",
+            "text": "Brand Partners"
+          },
+          {
+            "tag": "h2",
+            "text": "Our Cherished Customers"
+          },
+          {
+            "tag": "p",
+            "text": "A curated view of the international brands and buying groups that trust Prem Textiles for dependable home textile programs."
+          },
+          {
+            "tag": "h3",
+            "text": "Reliable execution, refined product development, and consistent export delivery."
+          },
+          {
+            "tag": "li",
+            "text": "Seasonal home textile collections"
+          },
+          {
+            "tag": "li",
+            "text": "Private-label and retailer programs"
+          },
+          {
+            "tag": "li",
+            "text": "Quality-led production across categories"
+          },
+          {
+            "tag": "h3",
+            "text": "Category Depth"
+          },
+          {
+            "tag": "p",
+            "text": "Table, kitchen, living, bed, outdoor, sustainable, kids, pets, and bags programs under one export-ready textile house."
+          },
+          {
+            "tag": "h3",
+            "text": "Market Readiness"
+          },
+          {
+            "tag": "p",
+            "text": "Product development aligned to global retail expectations, seasonal palettes, and everyday home furnishing needs."
+          },
+          {
+            "tag": "h3",
+            "text": "Long-Term Supply"
+          },
+          {
+            "tag": "p",
+            "text": "A legacy manufacturing base built for dependable communication, repeat programs, and controlled quality."
+          }
+        ]
+      }
+    ]
+  },
+  "csr": {
+    "heading": [
+      {
+        "tag": "h1",
+        "text": "CSR"
+      }
+    ],
+    "sections": [
+      {
+        "name": "csr-intro",
+        "blocks": [
+          {
+            "tag": "p",
+            "text": "As part of our Corporate Social Responsibility, we run a charitable trust named “ANNAI ANGAMMAL ARAKATTALAI”, dedicated to uplifting underprivileged communities. Through this trust, children from below the poverty line are sponsored for their school and college education. We actively support self-help groups, cottage industries, and village cooperative societies by creating sustainable job opportunities."
+          },
+          {
+            "tag": "p",
+            "text": "Our CSR initiatives also include organizing medical camps, providing donations and support to elderly people and orphanages, distributing medicine kits to employees, and supplying free books to children to encourage education. During the COVID-19 pandemic, we extended our support by providing a community hall for public use and emergency needs."
+          }
+        ]
+      },
+      {
+        "name": "csr-pillars",
+        "blocks": [
+          {
+            "tag": "h3",
+            "text": "Spreading Health & Awareness"
+          },
+          {
+            "tag": "h3",
+            "text": "Green Initiatives & Community Support"
+          },
+          {
+            "tag": "h3",
+            "text": "Eco-Friendly Solutions"
+          }
+        ]
+      },
+      {
+        "name": "csr-gallery",
+        "blocks": [
+          {
+            "tag": "h2",
+          "text": "Our Journey in Healthcare Awareness"
+          }
+        ]
+      },
+      {
+        "name": "csr-energy",
+        "blocks": [
+          {
+            "tag": "h2",
+            "text": "Sustainable Energy Generation: Solar & Wind Power"
+          }
+        ]
+      }
+    ]
+  }
+}

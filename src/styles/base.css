@@ -11,6 +11,9 @@ html {
   scroll-behavior: auto;
 }
 
+/* The display face is regular-only; preserve its intended shape without synthetic bold. */
+html { font-synthesis: none; }
+
 body {
   margin: 0;
   min-width: 300px;
@@ -183,41 +186,52 @@ main:focus {
 
 /* Shared actions */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   min-height: 48px;
   padding: 15px 24px;
-  border: 1px solid var(--terracotta);
-  border-radius: 0;
-  background: var(--terracotta);
+  border: 1px solid var(--indigo);
+  border-radius: 999px;
+  background: var(--indigo);
   color: var(--cotton);
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.075em;
   line-height: 1;
   text-transform: uppercase;
   transition:
-    background-color 0.3s var(--ease-cloth),
-    border-color 0.3s var(--ease-cloth),
-    color 0.3s var(--ease-cloth);
+    background-color var(--motion-base) var(--ease-cloth),
+    border-color var(--motion-base) var(--ease-cloth),
+    color var(--motion-base) var(--ease-cloth),
+    transform var(--motion-base) var(--ease-cloth),
+    box-shadow var(--motion-base) var(--ease-cloth);
 }
 
 .btn:hover {
-  border-color: var(--charcoal);
-  background: var(--charcoal);
+  border-color: var(--terracotta);
+  background: var(--terracotta);
   color: var(--cotton);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(18, 19, 19, 0.16);
 }
 
-.btn span {
-  display: inline-block;
-  transition: transform 0.35s var(--ease-cloth);
+.btn::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
 }
 
-.btn:hover span {
-  transform: translateX(3px);
+.btn--pulse:hover::after,
+.btn--pulse:focus-visible::after {
+  animation: button-pulse 520ms var(--ease-cloth) both;
 }
 
 .link-underline {
@@ -241,15 +255,6 @@ main:focus {
 .link-underline:hover {
   border-color: var(--terracotta);
   color: var(--terracotta);
-}
-
-.link-underline span {
-  display: inline-block;
-  transition: transform 0.35s var(--ease-cloth);
-}
-
-.link-underline:hover span {
-  transform: translateX(3px);
 }
 
 /* Focus ring defaults on themed grounds */

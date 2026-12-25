@@ -1,5 +1,5 @@
 import { CSR_PILLARS } from '../data/site.js';
-import RisingHeadline from './RisingHeadline.jsx';
+import EditorialHeadline from './EditorialHeadline.jsx';
 
 const TITLE_LINES = [
   ['Our', 'Quality,', 'Innovation,'],
@@ -8,18 +8,18 @@ const TITLE_LINES = [
 
 export default function Sustainability() {
   return (
-    <section id="sustainability" className="section sustain" data-header-theme="light" data-rise-scope="sustainability" aria-labelledby="sustain-title">
+    <section id="sustainability" className="section sustain" data-header-theme="light" aria-labelledby="sustain-title">
       <div className="container">
         <header className="sustain__head">
-          <p className="eyebrow eyebrow--on-sage rise-meta">
+          <p className="eyebrow eyebrow--on-sage">
             <span className="eyebrow__num">06</span>
             <span>Responsibility</span>
           </p>
-          <RisingHeadline as="h2" id="sustain-title" className="sustain__title" lines={TITLE_LINES} />
+          <EditorialHeadline as="h2" id="sustain-title" className="sustain__title" lines={TITLE_LINES} />
         </header>
 
         <div className="sustain__panels">
-          <article className="sustain__panel sustain__panel--vision">
+            <article className="sustain__panel sustain__panel--vision reveal-on-scroll motion-card">
             <p className="sustain__label">Quality · Innovation · Sustainability</p>
             <p className="sustain__lead">
               At Prem Textiles International, quality is at the core of every product we make. We embrace
@@ -29,7 +29,7 @@ export default function Sustainability() {
             </p>
           </article>
 
-          <article className="sustain__panel sustain__panel--csr">
+            <article className="sustain__panel sustain__panel--csr reveal-on-scroll motion-card">
             <p className="sustain__label">Corporate Social Responsibility</p>
             <p>
               As part of our Corporate Social Responsibility, we run a charitable trust named “ANNAI ANGAMMAL
@@ -40,7 +40,7 @@ export default function Sustainability() {
             </p>
           </article>
 
-          <article className="sustain__panel sustain__panel--detail">
+            <article className="sustain__panel sustain__panel--detail reveal-on-scroll motion-card">
             <div className="sustain__detail-copy">
               <p>
                 Our CSR initiatives also include organizing medical camps, providing donations and support to

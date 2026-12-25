@@ -1,0 +1,19 @@
+/* About uses the shared Castoro / Anek typography. */
+.about--route { color: var(--charcoal); font-family: var(--font-sans); overflow-x: clip; }
+.about--route :is(h2, h3, h4, .about__quote, .global-reach__count strong, .reach-country, .reach-marker) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -.025em;
+}
+.about--route :is(p, li, figcaption) { font-family: var(--font-sans); }
+.about--route .about__title { font: 400 clamp(2.35rem, 4vw, 4.6rem)/1.08 var(--font-display); }
+.about--route .about-char-word { display: inline-block; white-space: nowrap; }
+.about--route .about-char-mask, .about--route .about-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.about--route .about-char, .about--route .about-word { display: inline-block; }
+.about--route .about__quote { border: 0; padding: 0; font: 400 clamp(1.55rem, 2.4vw, 2.5rem)/1.2 var(--font-display); }
+.about--route .about__quote em { font-style: normal; }
+.about--route .about__copy { border: 0; padding-top: 0; }
+.about--route .about__copy .about__blend { border: 0; padding-left: 0; }
+.about--route .about__accent { color: inherit; }
+.about--route .about__copy p { color: var(--charcoal); }

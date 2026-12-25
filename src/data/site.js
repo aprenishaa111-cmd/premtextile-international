@@ -12,6 +12,9 @@ export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'products', label: 'Products' },
   { id: 'infrastructure', label: 'Infrastructure' },
+  { id: 'clientele', label: 'Clientele' },
+  { id: 'csr', label: 'CSR' },
+  { id: 'careers', label: 'Careers' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -236,3 +239,4 @@ export const ENQUIRY_TYPES = [
   'Career Enquiry',
   'General Enquiry',
 ];
+

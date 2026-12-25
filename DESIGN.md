@@ -20,8 +20,9 @@ No gradients as decoration, no glass, no neon. The only "effects" are solid offs
 
 ## Typography
 
-- **Display:** Cormorant Garamond, 500 weight, line-height 0.92–0.96, tracking −0.02em. Used only for h1, section titles, swatch names and pull figures.
-- **Text / UI:** Plus Jakarta Sans, 400–600. Body 15–18px at 1.65–1.72. Labels 11.5–13px, uppercase only where a spec key needs it, tracking ≤0.14em.
+- **Display:** Castoro regular and italic, with Georgia and serif fallbacks. Use it for the hero, section titles, swatch names and pull figures; do not synthesize heavier weights.
+- **Text / UI:** Anek Latin 400, 500, 600 and 700 with system-ui and sans-serif fallbacks. Body 15–18px at 1.6–1.7. Labels 11.5–13px, uppercase only where a spec key needs it.
+- Google Fonts is preconnected and loaded from one stylesheet link; local system fallbacks keep the page readable if the service is unavailable.
 - Section marks use the pattern `01 / Craft` as real wayfinding, matching the numbered steps and swatch cards.
 
 ## Grid & Rhythm
@@ -29,7 +30,7 @@ No gradients as decoration, no glass, no neon. The only "effects" are solid offs
 - Max content width 1480px, fluid gutter `clamp(20px, 4.2vw, 64px)`.
 - Desktop: 12-column editorial grid, deliberate asymmetry in every section (hero 46/54, craft title 7 / lede 4, fabric library 7 / dossier 5, heritage 6 / 6, contact 6 / 6).
 - Sections do not share padding values blindly: hero is viewport-led, craft and fabrics are generous, heritage is dense with a sticky image, contact breathes before the footer.
-- Radii are 0. Only 2px may appear on small focus/status elements. No pill buttons; the only large radii belong to the floating header pill and its mobile drawer sheet.
+- Cards retain the sample-ledger edges and hairlines. Primary actions use a consistent rounded pulse button: a solid indigo pill, a small lift, and one restrained ring on hover or keyboard focus.
 
 ## Signature Components
 
@@ -41,11 +42,22 @@ No gradients as decoration, no glass, no neon. The only "effects" are solid offs
 
 ## Motion
 
-- One authored entrance in the hero (warp-line rise, image settle, swatch tag arrival).
-- Below-the-fold blocks reveal once via IntersectionObserver: text rises 22px, media uncovers from the bottom edge. Content is visible by default; classes are only applied by JS to off-screen elements and are removed on cleanup.
-- Hover is calibrated, not bouncy: swatch cards lift 3–5px over their backing sheet, spec veils slide up, arrows travel 3px. Easing `cubic-bezier(.22,.61,.36,1)`, 280–450ms.
-- Nav labels are split per character into stacked resting and terracotta copies; hover or keyboard focus rolls each letter upward over 520ms with `transition-delay: calc(var(--i) * 28ms)` for a 28ms stagger. Each link keeps one `sr-only` label and hides the visual roll with `aria-hidden`.
-- `prefers-reduced-motion: reduce` removes all animation, transitions, smooth scrolling and reveal transforms, including the nav letter roll (state switches instantly), leaving complete static states.
+- The hero uses two local image planes in Three.js: the factory exterior and a bed-linen photograph. Gentle cloth displacement follows pointer and scroll input; the render loop pauses offscreen or when the document is hidden. Both original `<img>` elements remain the full fallback if WebGL or either texture fails.
+- Headline rows enter with a short, ordered reveal. The scroll cue is a quiet labeled link with a short hover/focus response.
+- In-page navigation uses a fast logo wipe with the charcoal or white supplied mark chosen for the destination surface. It does not replay an intro or block reduced-motion navigation.
+- Cards and selected content panels reveal once when they enter the viewport via IntersectionObserver. Content remains visible by default if JavaScript or observer support is unavailable.
+- Hover and focus use one shared easing curve and short durations. Rounded buttons receive one small pulse ring only on hover or keyboard focus; there are no perpetual decorative loops.
+- Product categories and heritage markers use native horizontal editorial rails. The footer steps its navigation and contact columns on desktop, then removes the offsets and stacks safely on small screens.
+- `prefers-reduced-motion: reduce` removes scene parallax, reveal transforms, button pulses and transitions, leaving complete static states.
+
+## Component architecture
+
+- `App.jsx` owns section navigation, hash state and the logo transition.
+- `components/HeroScene.jsx` owns the isolated split-image Three.js scene and its resource cleanup.
+- `utils/logoTheme.js` selects the supplied logo mark from an explicit section theme or measured background luminance.
+- `components/KineticRail.jsx` presents the product and heritage rows as horizontally scrollable editorial lists.
+- `hooks/useScrollReveal.js` handles one-time viewport entrances for explicitly tagged cards.
+- Existing page sections retain their content and route IDs; `EditorialHeadline.jsx` renders accessible, static split-line headings.
 
 ## Interaction States
 

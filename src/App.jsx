@@ -4,315 +4,143 @@ import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
 import Products from './components/Products.jsx';
 import Infrastructure from './components/Infrastructure.jsx';
-import InfrastructureHomeSection from './components/InfrastructureHomeSection.jsx';
 import Certifications from './components/Certifications.jsx';
 import Sustainability from './components/Sustainability.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Intro from './components/Intro.jsx';
-import { lockBodyScroll, unlockBodyScroll } from './utils/scrollLock.js';
+import LogoTransition from './components/LogoTransition.jsx';
+import { CollectionPage, ClientelePage, CareersPage, CsrPage, NotFound } from './components/EditorialPages.jsx';
+import { currentRoute, routePath, ROUTES } from './data/routes.js';
+import { useScrollReveal } from './hooks/useScrollReveal.js';
+import { themeForSurface } from './utils/logoTheme.js';
 
-const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
-
-function prefersReducedMotion() {
-  return typeof window !== 'undefined' && window.matchMedia(REDUCED_QUERY).matches;
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function initialRoute() {
+  const route = currentRoute();
+  const hash = window.location.hash.slice(1);
+  if (route.path === '/' && hash && ROUTES[hash] && hash !== 'home') {
+    window.history.replaceState(null, '', ROUTES[hash]);
+    return currentRoute();
+  }
+  return route;
 }
-
-function getHashTarget() {
-  if (typeof window === 'undefined') return null;
-  const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-  if (!id || id === 'home') return null;
-  const element = document.getElementById(id);
-  return element && element.closest('main') ? element : null;
-}
-
-const infrastructureRoute = /^\/infrastructure\/?$/.test(window.location.pathname);
 
 export default function App() {
-  const [intro, setIntro] = useState(() => (infrastructureRoute || prefersReducedMotion() ? null : { mode: 'first', id: 0 }));
-  const [curtain, setCurtain] = useState(null);
-  const [activeSection, setActiveSection] = useState(infrastructureRoute ? 'infrastructure' : 'home');
-  const [headerTheme, setHeaderTheme] = useState('dark');
+  const [route, setRoute] = useState(initialRoute);
+  const [showIntro, setShowIntro] = useState(() => {
+    try { return currentRoute().id === 'home' && !reduced() && sessionStorage.getItem('prem-intro-seen') !== '1'; }
+    catch { return false; }
+  });
+  const [imagesReady, setImagesReady] = useState(!showIntro);
+  const [theme, setTheme] = useState('light');
+  const [reveal, setReveal] = useState(null);
   const [enquiry, setEnquiry] = useState(null);
+  const timers = useRef([]);
+  const cycle = useRef(0);
+  const enquiryId = useRef(0);
 
-  const brandImgRef = useRef(null);
-  const curtainTimers = useRef([]);
-  const riseTimers = useRef(new Map());
-  const transitionRef = useRef(false);
-  const mountedSettledRef = useRef(false);
-  const enquiryIdRef = useRef(0);
+  useScrollReveal(route.path);
 
-  const introActive = intro !== null;
+  const clearReveal = useCallback(() => {
+    cycle.current += 1;
+    timers.current.forEach(window.clearTimeout);
+    timers.current = [];
+    setReveal(null);
+  }, []);
 
-  const scrollToSectionElement = useCallback((element) => {
-    if (!element) return;
-    if (element.id === 'home') {
-      window.scrollTo(0, 0);
+  const commit = useCallback((destination) => {
+    const path = routePath(destination);
+    if (window.location.pathname !== path || window.location.hash) window.history.pushState(null, '', path);
+    setRoute(currentRoute());
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  const navigate = useCallback((destination) => {
+    clearReveal();
+    if (reduced() || showIntro || routePath(destination) === window.location.pathname) {
+      commit(destination);
       return;
     }
-    const top = Math.round(element.getBoundingClientRect().top + window.scrollY);
-    window.scrollTo(0, Math.max(0, top));
+    const id = cycle.current;
+    setReveal('cover');
+    const later = (ms, fn) => timers.current.push(window.setTimeout(() => { if (cycle.current === id) fn(); }, ms));
+    later(85, () => setReveal('opening'));
+    later(225, () => setReveal('dock'));
+    later(385, () => { commit(destination); setReveal('exit'); });
+    later(610, () => setReveal(null));
+    later(1100, () => setReveal(null));
+  }, [clearReveal, commit, showIntro]);
+
+  const enquire = useCallback((product) => {
+    setEnquiry({ product, id: ++enquiryId.current });
+    navigate('contact');
+  }, [navigate]);
+
+  const dismissIntro = useCallback(() => {
+    try { sessionStorage.setItem('prem-intro-seen', '1'); } catch { /* storage unavailable */ }
+    setShowIntro(false);
   }, []);
-
-  const refreshChrome = useCallback(() => {
-    const sections = Array.from(document.querySelectorAll('main section[id]'));
-    const probe = window.innerHeight * 0.38;
-    let nextActive = 'home';
-
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= probe) nextActive = section.id;
-    }
-    setActiveSection((previous) => (previous === nextActive ? previous : nextActive));
-
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const probeY = 2 * rem + (window.innerWidth <= 760 ? 26 : 29);
-    let nextTheme = window.scrollY < window.innerHeight / 2 ? 'dark' : 'light';
-
-    for (const element of document.querySelectorAll('[data-header-theme]')) {
-      const rect = element.getBoundingClientRect();
-      if (rect.top <= probeY && rect.bottom > probeY) {
-        nextTheme = element.dataset.headerTheme || nextTheme;
-        break;
-      }
-    }
-    setHeaderTheme((previous) => (previous === nextTheme ? previous : nextTheme));
-  }, []);
-
-  const triggerRise = useCallback((scopeId) => {
-    if (prefersReducedMotion()) return;
-    const root = document.querySelector(`[data-rise-scope="${scopeId}"]`);
-    if (!root) return;
-
-    root.classList.remove('is-rising');
-    void root.offsetWidth;
-    root.classList.add('is-rising');
-
-    const existing = riseTimers.current.get(scopeId);
-    if (existing) clearTimeout(existing);
-    riseTimers.current.set(
-      scopeId,
-      setTimeout(() => {
-        root.classList.remove('is-rising');
-        riseTimers.current.delete(scopeId);
-      }, 2800),
-    );
-  }, []);
-
-  const handleIntroFinish = useCallback(
-    (reason) => {
-      mountedSettledRef.current = true;
-      setIntro(null);
-
-      requestAnimationFrame(() => {
-        const target = reason === 'replay' ? null : getHashTarget();
-        if (target) {
-          scrollToSectionElement(target);
-          refreshChrome();
-          triggerRise(target.id);
-          return;
-        }
-        triggerRise('home');
-        refreshChrome();
-      });
-    },
-    [refreshChrome, scrollToSectionElement, triggerRise],
-  );
-
-  const getBrandRect = useCallback(() => brandImgRef.current?.getBoundingClientRect() ?? null, []);
-
-  const startReplay = useCallback(() => {
-    if (transitionRef.current) return;
-
-    history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
-    window.scrollTo(0, 0);
-
-    if (prefersReducedMotion()) {
-      refreshChrome();
-      return;
-    }
-
-    refreshChrome();
-    setIntro({ mode: 'replay', id: Date.now() });
-  }, [refreshChrome]);
-
-  const handleNavigate = useCallback(
-    (id) => {
-      if (infrastructureRoute) {
-        if (id !== 'infrastructure') window.location.assign(id === 'home' ? '/' : '/#' + id);
-        else window.scrollTo(0, 0);
-        return;
-      }
-      if (id === 'infrastructure') {
-        window.location.assign('/infrastructure');
-        return;
-      }
-      if (id === 'home') {
-        startReplay();
-        return;
-      }
-      if (transitionRef.current) return;
-
-      const target = document.getElementById(id);
-      if (!target) return;
-
-      const complete = () => {
-        scrollToSectionElement(target);
-        history.replaceState(null, '', `#${id}`);
-        setActiveSection(id);
-        refreshChrome();
-        triggerRise(id);
-      };
-
-      if (prefersReducedMotion()) {
-        complete();
-        return;
-      }
-
-      transitionRef.current = true;
-      lockBodyScroll();
-      setCurtain({ key: Date.now() });
-
-      const jumpTimer = setTimeout(complete, 430);
-      const endTimer = setTimeout(() => {
-        setCurtain(null);
-        transitionRef.current = false;
-        unlockBodyScroll();
-        refreshChrome();
-      }, 960);
-      curtainTimers.current = [jumpTimer, endTimer];
-    },
-    [refreshChrome, scrollToSectionElement, startReplay, triggerRise],
-  );
-
-  const handleEnquire = useCallback(
-    (product) => {
-      enquiryIdRef.current += 1;
-      setEnquiry({ product, id: enquiryIdRef.current });
-      handleNavigate('contact');
-    },
-    [handleNavigate],
-  );
-
-  const handleBespoke = useCallback(() => {
-    handleEnquire('Custom Orders & Private Label');
-  }, [handleEnquire]);
 
   useEffect(() => {
-    let raf = 0;
-    const schedule = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        refreshChrome();
-      });
+    const pop = () => {
+      clearReveal();
+      setRoute(currentRoute());
+      window.scrollTo({ top: 0, behavior: 'instant' });
     };
+    window.addEventListener('popstate', pop);
+    return () => { window.removeEventListener('popstate', pop); timers.current.forEach(window.clearTimeout); };
+  }, [clearReveal]);
 
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.innerWidth <= 600 ? 42 : 52;
+      let next = 'light';
+      for (const element of document.querySelectorAll('[data-header-theme]')) {
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= y && rect.bottom > y) { next = themeForSurface(element); break; }
+      }
+      setTheme(next);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
-    refreshChrome();
-
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, [refreshChrome]);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); };
+  }, [route.path]);
 
   useEffect(() => {
-    if (intro || mountedSettledRef.current) return undefined;
-    mountedSettledRef.current = true;
-    const target = getHashTarget();
-    const frame = requestAnimationFrame(() => {
-      if (target) {
-        scrollToSectionElement(target);
-        triggerRise(target.id);
-      }
-      refreshChrome();
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [intro, refreshChrome, scrollToSectionElement, triggerRise]);
+    const label = route.id === 'home' ? 'Home' : route.id.charAt(0).toUpperCase() + route.id.slice(1);
+    document.title = `${label} | Prem Textiles International`;
+  }, [route.id]);
 
-  useEffect(
-    () => () => {
-      curtainTimers.current.forEach(clearTimeout);
-      riseTimers.current.forEach(clearTimeout);
-      riseTimers.current.clear();
-    },
-    [],
-  );
+  let page;
+  switch (route.id) {
+    case 'home': page = <><Hero onNavigate={navigate} imagesReady={imagesReady} /><About /><Products onBespoke={() => enquire('Custom Orders & Private Label')} /></>; break;
+    case 'about': page = <About />; break;
+    case 'products': page = route.category
+      ? <CollectionPage category={route.category} onEnquire={enquire} />
+      : <Products detailScroll onBespoke={() => enquire('Custom Orders & Private Label')} />; break;
+    case 'infrastructure': page = <Infrastructure />; break;
+    case 'clientele': page = <ClientelePage />; break;
+    case 'csr': page = <CsrPage />; break;
+    case 'careers': page = <CareersPage onEnquire={enquire} />; break;
+    case 'contact': page = <Contact enquiry={enquiry} />; break;
+    case 'certifications': page = <Certifications />; break;
+    case 'sustainability': page = <Sustainability />; break;
+    default: page = <NotFound onNavigate={navigate} />;
+  }
 
-  return (
-    <>
-      <div
-        className="site"
-        inert={introActive ? true : undefined}
-        aria-hidden={introActive ? true : undefined}
-      >
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-
-        <Header
-          theme={headerTheme}
-          activeSection={activeSection}
-          introActive={introActive}
-          brandRef={brandImgRef}
-          onNavigate={handleNavigate}
-        />
-
-        <main id="main" tabIndex={-1}>
-          {infrastructureRoute ? <Infrastructure /> : <>
-          <Hero onNavigate={handleNavigate} />
-          <About />
-          <Products onEnquire={handleEnquire} onBespoke={handleBespoke} />
-          <InfrastructureHomeSection />
-          <Certifications />
-          <Sustainability />
-          <Contact enquiry={enquiry} />
-          </>}
-        </main>
-
-        <Footer onNavigate={handleNavigate} onEnquire={handleEnquire} />
-      </div>
-
-      {intro ? (
-        <Intro key={intro.id} mode={intro.mode} getBrandRect={getBrandRect} onFinish={handleIntroFinish} />
-      ) : null}
-
-      {curtain ? (
-        <div className="page-curtain" key={curtain.key} aria-hidden="true">
-          <div className="page-curtain__sheet">
-            <span className="page-curtain__selvedge" />
-          </div>
-        </div>
-      ) : null}
-
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        version="1.1"
-        aria-hidden="true"
-        style={{
-          position: 'fixed',
-          width: 0,
-          height: 0,
-          overflow: 'hidden',
-          pointerEvents: 'none',
-        }}
-      >
-        <defs>
-          <filter id="prem-goo">
-            <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7"
-              result="goo"
-            />
-            <feBlend in2="goo" in="SourceGraphic" result="mix" />
-          </filter>
-        </defs>
-      </svg>
-    </>
-  );
+  return <>
+    <div className="site">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Header theme={theme} activeSection={route.id} onNavigate={navigate} introComplete={!showIntro} />
+      <main id="main" tabIndex={-1} key={route.path}>{page}</main>
+      <Footer onNavigate={navigate} onEnquire={enquire} />
+    </div>
+    {showIntro && <Intro onImagesStart={() => setImagesReady(true)} onEnter={dismissIntro} />}
+    <LogoTransition phase={reveal} />
+  </>;
 }

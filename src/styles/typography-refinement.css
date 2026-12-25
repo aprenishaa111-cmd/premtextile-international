@@ -1,0 +1,88 @@
+/* Editorial typography below the Home hero. Navigation and hero retain their own styles. */
+main > :not(.hero) :is(h1, h2, h3, h4),
+.site-footer :is(h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  color: var(--charcoal);
+}
+main > :not(.hero) :is(h1, h2, h3, h4) :is(em, .headline-em) {
+  color: inherit;
+  font-style: normal;
+}
+main > :not(.hero) :is(.about__quote, .infra__process-title, .bespoke__title) em {
+  color: inherit;
+  font-style: normal;
+}
+main > :not(.hero) .eyebrow__num,
+main > :not(.hero) .eyebrow::after { display: none; }
+main > :not(.hero) .eyebrow { gap: 0; color: var(--ink-70); }
+main > :not(.hero) .headline-word { display: inline-block; }
+main > :not(.hero) .products__title .headline-word {
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .08em;
+  margin-bottom: -.08em;
+}
+main > :not(.hero) :is(.source-label, .about__accent, .csr-spread__pillar > span, .reach-country__code, .reach-marker__number) {
+  color: inherit;
+}
+main > :not(.hero) :is(.source-label, .about__blend-label) { font-family: var(--font-sans); }
+main > :not(.hero) .global-reach__count strong { color: var(--charcoal); }
+main > :not(.hero) .csr-impact h3 { color: var(--charcoal); }
+main > :not(.hero) .reach-country:is(:hover, :focus-visible) { color: var(--cotton); }
+main > .infra :is(h1, h2, h3, h4, .headline-em, .eyebrow),
+main .source-section--dark :is(h1, h2, h3, h4, .headline-em, .eyebrow) {
+  color: var(--cotton);
+}
+.site-footer :is(h2, h3, h4) { color: var(--cotton); }
+.product-title-roll { position: relative; overflow: hidden; min-height: 2.1em; }
+.product-title-roll > span { display: block; }
+.product-title-roll__previous { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
+@media (max-width: 699px) {
+  .product-title-roll { min-height: 1.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-title-roll__previous { display: none; }
+}
+
+/* Reading text outside the locked Home hero. */
+main > :not(.hero) p:not(:where(
+  .eyebrow, .source-label, .ec-label, [class*="label"], [class*="kicker"],
+  .source-stats p, .global-reach__count, .products__count p
+)) {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3rem);
+  line-height: 1.75;
+  color: #1b1c1c;
+}
+main > .infra p:not(:where(.eyebrow, [class*="label"], [class*="kicker"])),
+main .source-section--dark p:not(:where(.source-label)) {
+  color: var(--cotton);
+}
+.site-footer .footer__blurb {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3rem);
+  line-height: 1.75;
+  color: var(--cotton);
+}
+main > :not(.hero) :is(.eyebrow, .source-label, .ec-label, .contact__sub, .office__label,
+  .about__blend-label, .sustain__label, .certs__note),
+.site-footer :is(.footer__heading, .footer__descriptor) {
+  font-size: .8rem;
+  line-height: 1.5;
+}
+main > :not(.hero) :is(.eyebrow, .source-label, .ec-label, .about__blend-label,
+  .infra__process-kicker, .sustain__label) {
+  display: none;
+}
+main > .about .about__copy p {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3rem);
+  line-height: 1.75;
+  color: #1b1c1c;
+}
+main > .about .about__quote { border: 0; padding: 0; }
+main > .about .about__copy { border: 0; padding-top: 0; }
+main > .about .about__blend { border: 0; padding-left: 0; }
+.ec-csr__summary h2 { margin-top: 0; }
