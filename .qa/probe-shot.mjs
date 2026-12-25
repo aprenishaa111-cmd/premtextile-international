@@ -1,0 +1,12 @@
+﻿import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+const page = await ctx.newPage();
+await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+await page.evaluate(() => window.scrollTo(0, 3242));
+await page.waitForTimeout(700);
+const info = await page.evaluate(() => { const img=document.querySelector('.site-header__brand-img'); const h=document.querySelector('.site-header'); return {theme:h.dataset.theme, filter:getComputedStyle(img).filter, rect:img.getBoundingClientRect().toJSON()}; });
+console.log(info);
+await page.screenshot({ path: 'C:/Users/91866/AppData/Local/Temp/opencode/prem-qa2/probe-3242.png' });
+await page.locator('.site-header').screenshot({ path: 'C:/Users/91866/AppData/Local/Temp/opencode/prem-qa2/probe-header.png' });
+await browser.close();

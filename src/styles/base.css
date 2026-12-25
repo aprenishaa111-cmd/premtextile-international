@@ -1,0 +1,260 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 300px;
+  overflow-x: clip;
+  background: var(--cotton);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+address,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+::selection {
+  background: var(--terracotta);
+  color: var(--cotton);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 400;
+  padding: 12px 18px;
+  background: var(--charcoal);
+  color: var(--cotton);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 0.25s var(--ease-cloth);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(118px, 10.5vw, 152px);
+}
+
+/* Shared editorial labels */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--charcoal);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.eyebrow__num {
+  font-variant-numeric: tabular-nums;
+  color: var(--terracotta);
+}
+
+.eyebrow::after {
+  content: '';
+  width: clamp(28px, 3vw, 48px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.eyebrow--on-dark {
+  color: var(--cotton);
+}
+
+.eyebrow--on-dark .eyebrow__num {
+  color: var(--linen);
+}
+
+/* Shared actions */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 15px 24px;
+  border: 1px solid var(--terracotta);
+  border-radius: 0;
+  background: var(--terracotta);
+  color: var(--cotton);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s var(--ease-cloth),
+    border-color 0.3s var(--ease-cloth),
+    color 0.3s var(--ease-cloth);
+}
+
+.btn:hover {
+  border-color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--cotton);
+}
+
+.btn span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-cloth);
+}
+
+.btn:hover span {
+  transform: translateX(3px);
+}
+
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    color 0.25s var(--ease-cloth),
+    border-color 0.25s var(--ease-cloth);
+}
+
+.link-underline:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.link-underline span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-cloth);
+}
+
+.link-underline:hover span {
+  transform: translateX(3px);
+}
+
+/* Focus ring defaults on themed grounds */
+.hero,
+.infra,
+.site-footer {
+  --focus-ring: var(--cotton);
+}

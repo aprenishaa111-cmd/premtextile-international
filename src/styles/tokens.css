@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+
+  /* Heritage home-textile palette */
+  --charcoal: #121313;
+  --cotton: #F7F4EE;
+  --linen: #D8CBB5;
+  --terracotta: #A85434;
+  --sage: #6F7F68;
+
+  /* Functional aliases */
+  --ink: var(--charcoal);
+  --paper: var(--cotton);
+  --ink-soft: rgba(18, 19, 19, 0.78);
+  --ink-70: rgba(18, 19, 19, 0.7);
+  --ink-60: rgba(18, 19, 19, 0.6);
+  --ink-45: rgba(18, 19, 19, 0.45);
+  --ink-20: rgba(18, 19, 19, 0.2);
+  --ink-14: rgba(18, 19, 19, 0.14);
+  --ink-08: rgba(18, 19, 19, 0.08);
+  --hairline: rgba(18, 19, 19, 0.16);
+  --hairline-strong: rgba(18, 19, 19, 0.32);
+  --cotton-soft: rgba(247, 244, 238, 0.86);
+  --cotton-70: rgba(247, 244, 238, 0.72);
+  --cotton-55: rgba(247, 244, 238, 0.55);
+  --cotton-25: rgba(247, 244, 238, 0.25);
+  --cotton-16: rgba(247, 244, 238, 0.16);
+  --cotton-10: rgba(247, 244, 238, 0.1);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --maxw: 1480px;
+  --header-top: 2rem;
+  --pill-h: 58px;
+  --header-h: 90px;
+  --pill-radius: 30px;
+
+  /* Motion */
+  --ease-cloth: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-dock: cubic-bezier(0.65, 0, 0.35, 1);
+  --focus-ring: var(--terracotta);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --pill-h: 52px;
+    --header-h: 84px;
+  }
+}

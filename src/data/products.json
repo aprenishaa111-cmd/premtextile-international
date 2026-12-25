@@ -1,0 +1,117 @@
+[
+  {
+    "src": "products/product-02.jpg",
+    "remote": "https://premtextile.com/assets/product-images/rul9aitz0uogbe7itfmrjd9b0-92c197aa.jpg",
+    "alt": "A striped table runner laid along a wooden dining table with white cups",
+    "id": "table-linens",
+    "num": "01",
+    "name": "Table Linens",
+    "meta": "Home Dining",
+    "items": [
+      "Tablecloths",
+      "Runners",
+      "Napkins",
+      "Placemats"
+    ]
+  },
+  {
+    "src": "products/product-03.jpg",
+    "remote": "https://premtextile.com/assets/product-images/noczwnmup5tmdihpuxvlpsfetlg-ed464de9.jpg",
+    "alt": "Patterned kitchen towels hanging in a warm kitchen",
+    "id": "kitchen-linens",
+    "num": "02",
+    "name": "Kitchen Linens",
+    "meta": "Kitchen Essentials",
+    "items": [
+      "Towels",
+      "Aprons",
+      "Oven Mitts",
+      "Pot Holders"
+    ]
+  },
+  {
+    "src": "products/product-01.jpg",
+    "remote": "https://premtextile.com/assets/product-images/no9unt5gbqlrhwimujsf0gibpi-809cc5b1.jpg",
+    "alt": "Embroidered cushions arranged on a living room sofa",
+    "id": "living",
+    "num": "03",
+    "name": "Living",
+    "meta": "Living Spaces",
+    "items": [
+      "Cushion Covers",
+      "Throws",
+      "Decorative Linens"
+    ]
+  },
+  {
+    "src": "products/product-04.jpg",
+    "remote": "https://premtextile.com/assets/product-images/683mlefhujk8ddtcmjvi7u38e-f9ad2d2d.jpg",
+    "alt": "A quilted white bed linen set in a green bedroom",
+    "id": "bed-linens",
+    "num": "04",
+    "name": "Bed Linens",
+    "meta": "Bedroom Comfort",
+    "items": [
+      "Duvet Covers",
+      "Flat Sheets",
+      "Pillow Shams",
+      "Decoratives"
+    ]
+  },
+  {
+    "src": "products/product-05.jpg",
+    "remote": "https://premtextile.com/assets/product-images/photo-1600607687939-ce8a6c25118c-aa2efc89.jpg",
+    "alt": "An open living space opening onto a planted outdoor patio",
+    "id": "outdoors",
+    "num": "05",
+    "name": "Outdoors",
+    "meta": "Outdoor Living",
+    "items": [
+      "Outdoor Cushions",
+      "Patio Throws",
+      "Picnic Linen"
+    ]
+  },
+  {
+    "src": "products/product-06.jpg",
+    "remote": "https://premtextile.com/assets/product-images/photo-1604187351574-c75ca79f5807-08c72c53.jpg",
+    "alt": "A blue recycling bin marked with the recycling symbol",
+    "id": "sustainable-products",
+    "num": "06",
+    "name": "Sustainable Products",
+    "meta": "Responsible Textiles",
+    "items": [
+      "Organic Cotton",
+      "Recycled Cotton",
+      "Eco Dyed Linen"
+    ]
+  },
+  {
+    "src": "products/product-07.jpg",
+    "remote": "https://premtextile.com/assets/product-images/photo-1618220179428-22790b461013-33540695.jpg",
+    "alt": "A calm, plant-filled family corner with soft furnishings",
+    "id": "kids-pets",
+    "num": "07",
+    "name": "Kids & Pets",
+    "meta": "Family Living",
+    "items": [
+      "Kids Bedding",
+      "Play Mats",
+      "Pet Throws"
+    ]
+  },
+  {
+    "src": "products/product-08.jpg",
+    "remote": "https://premtextile.com/assets/product-images/photo-1590874103328-eac38a683ce7-38b8a4d3.jpg",
+    "alt": "A woven handbag with a peach leather flap and top handle",
+    "id": "bags",
+    "num": "08",
+    "name": "Bags",
+    "meta": "Carry & Storage",
+    "items": [
+      "Tote Bags",
+      "Laundry Bags",
+      "Storage Bags"
+    ]
+  }
+]

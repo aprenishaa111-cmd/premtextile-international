@@ -1,0 +1,10 @@
+﻿import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+const page = await ctx.newPage();
+await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+await page.waitForTimeout(500);
+await page.screenshot({ path: 'C:/Users/91866/AppData/Local/Temp/opencode/prem-qa2/desktop-footer-bottom.png' });
+console.log(await page.evaluate(() => ({sy: Math.round(scrollY), sh: document.documentElement.scrollHeight, ih: innerHeight, active: document.querySelector('.nav-pill__link.is-active')?.textContent.slice(0,20), theme: document.querySelector('.site-header').dataset.theme})));
+await browser.close();
