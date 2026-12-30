@@ -1,0 +1,106 @@
+.home-story {
+  overflow-x: clip;
+  background: #F5F1E8;
+}
+.home-story__manufacturing { padding-block: clamp(44px, 5vw, 80px); }
+.home-story--route .home-story__manufacturing { padding-top: calc(var(--header-h) + clamp(28px, 3vw, 48px)); }
+.home-story__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  grid-template-areas: "title title" "copy image";
+  align-items: start;
+  gap: clamp(26px, 3vw, 48px) clamp(32px, 4.2vw, 68px);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.site main .home-story .home-story__title {
+  grid-area: title;
+  width: 70%;
+  margin: 0;
+  color: var(--charcoal);
+  font: 400 clamp(3.25rem, 5.25vw, 4.75rem)/1.1 var(--font-heading);
+  letter-spacing: normal;
+}
+.home-story__line { display: block; overflow: clip; padding-block: .12em; margin-block: -.12em; }
+.home-story__line > span { display: block; }
+.home-story__line--accent { color: var(--terracotta); }
+.home-story__right { grid-area: copy; min-width: 0; }
+.site main .home-story .home-story__question {
+  margin: 0 0 6px;
+  color: #8E3E28;
+  font: 500 clamp(1.5rem, 1.9vw, 1.75rem)/1.3 var(--font-body);
+}
+.site main .home-story .home-story__answer {
+  margin: 0 0 clamp(20px, 2vw, 32px);
+  color: var(--charcoal);
+  font: 400 clamp(2rem, 3.3vw, 3rem)/1.15 var(--font-heading);
+  letter-spacing: normal;
+}
+.home-story__support-mask { overflow: clip; padding-block: .1em; }
+.home-story__support-mask > span { display: block; }
+.home-story__copy { display: grid; gap: clamp(16px, 1.5vw, 24px); }
+.site main .home-story .home-story__copy p {
+  margin: 0;
+  color: var(--charcoal);
+  font: 400 clamp(18px, 1.3vw, 20px)/1.65 var(--font-body);
+}
+.home-story__blend-label { display: block; font-weight: 600; }
+.home-story__frame {
+  grid-area: image;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 758;
+  overflow: hidden;
+  margin: 0;
+}
+.home-story__fallback, .home-story__webgl { position: absolute; inset: 0; }
+.home-story__fallback {
+  overflow: hidden;
+  clip-path: inset(0 calc((1 - var(--reveal, 1)) * 100%) 0 0);
+}
+.home-story__fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(var(--image-pan, 0px)) scale(var(--image-zoom, 1));
+}
+.home-story__webgl { opacity: 0; pointer-events: none; }
+.home-story__webgl canvas { display: block; width: 100%; height: 100%; }
+.home-story__frame.is-webgl-ready .home-story__webgl { opacity: 1; }
+.home-story__frame.is-webgl-ready .home-story__fallback { opacity: 0; }
+.home-story__markets { background: #E5DDCF; padding-block: clamp(36px, 4vw, 64px) clamp(60px, 6vw, 100px); }
+.home-story .home-story__markets .global-reach { margin-top: 0; }
+.home-story__end-rule { height: 1px; background: var(--terracotta); transform-origin: left; margin-top: clamp(60px, 6vw, 100px); }
+.home-story--route .home-story__markets { padding-bottom: 24px; }
+.home-story:not(.home-story--route) .home-story__markets { padding-bottom: 0; }
+.site main > .home-story:not(.home-story--route) + .products.section {
+  padding-top: clamp(80px, 6.5vw, 100px);
+  background: linear-gradient(to bottom, #E5DDCF 0, #F7F4EE 28px, #F7F4EE 100%);
+}
+.site main > .home-story:not(.home-story--route) + .products .catalogue__intro {
+  margin-bottom: 44px;
+}
+.site main > .home-story:not(.home-story--route) + .products .catalogue__intro h2 {
+  margin-bottom: 22px;
+}
+@media (max-width: 760px) {
+  .site main > .home-story:not(.home-story--route) + .products.section { padding-top: 44px; }
+  .site main > .home-story:not(.home-story--route) + .products .catalogue__intro { margin-bottom: 42px; }
+}
+.home-story__markets .reach-heading-line:last-child { color: #8E3E28; }
+.site main .home-story .global-reach .reach-heading {
+  font: 400 clamp(2.5rem, 4.5vw, 4rem)/1.15 var(--font-heading);
+  letter-spacing: normal;
+}
+@media (max-width: 900px) {
+  .home-story__layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "image" "copy"; }
+  .site main .home-story .home-story__title { width: 100%; font-size: clamp(2.4rem, 6vw, 4.5rem); }
+  .home-story__right { max-width: 70ch; }
+}
+@media (max-width: 480px) {
+  .site main .home-story .home-story__title { font-size: clamp(1.85rem, 8.3vw, 2.5rem); }
+  .home-story__layout { gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-story__fallback img { transform: none; }
+}

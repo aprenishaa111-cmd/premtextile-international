@@ -6,7 +6,7 @@
 }
 .ec-wrap { width: min(calc(100% - 2 * var(--gutter)), var(--maxw)); margin-inline: auto; }
 .ec-page :is(h1,h2,h3) {
-  font-family: 'Castoro', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: -.035em;
   line-height: 1.08;

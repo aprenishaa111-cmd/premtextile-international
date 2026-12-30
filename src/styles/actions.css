@@ -1,0 +1,42 @@
+/* Shared text actions. The fill and label move independently within a fixed pill. */
+.site .btn {
+  --button-base: #87452F;
+  --button-hover: #292A24;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 24px; border: 1px solid transparent; border-radius: 999px;
+  background: var(--button-base); color: #F5F1E8;
+  font: 600 15px/1.25 var(--font-sans); letter-spacing: .035em;
+  text-transform: uppercase; white-space: nowrap;
+  transform: none; box-shadow: none; transition: none;
+}
+.site .btn--secondary { --button-base: #292A24; --button-hover: #87452F; }
+.site .btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--button-hover); transform: translateY(101%);
+  transition: transform .45s cubic-bezier(.76,0,.24,1);
+}
+.site .btn::after { content: none; animation: none; }
+.site .btn:is(:hover,:focus-visible,:active) {
+  background: var(--button-base); color: #F5F1E8; border-color: transparent;
+  box-shadow: none; transform: none;
+}
+.site .btn:is(:hover,:focus-visible,:active)::before { transform: translateY(0); }
+.site .btn:focus-visible { outline: 2px solid #A45A38; outline-offset: 3px; }
+.button-label { display: inline-block; overflow: hidden; height: 1.25em; }
+.button-label__track {
+  display: flex; flex-direction: column; transform: translateY(0);
+  transition: transform .45s cubic-bezier(.76,0,.24,1);
+}
+.button-label__track > span { display: block; height: 1.25em; line-height: 1.25; }
+.site .btn:is(:hover,:focus-visible,:active) .button-label__track { transform: translateY(-50%); }
+.site .site-header__contact { padding: 10px 20px; min-height: 46px; }
+.site .hero__story { --button-base: #292A24; --button-hover: #87452F; }
+.site .gallery__view { text-decoration: none; }
+.infra-stage-nav button svg { transition: translate .3s cubic-bezier(.76,0,.24,1); }
+.infra-stage-nav button:first-of-type:not(:disabled):hover svg { translate: -3px 0; }
+.infra-stage-nav button:last-of-type:not(:disabled):hover svg { translate: 3px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .site .btn::before, .button-label__track, .infra-stage-nav button svg { transition: none; }
+  .site .btn:is(:hover,:focus-visible,:active) .button-label__track { transform: none; }
+}

@@ -1,8 +1,9 @@
 import products from '../data/products.json';
 import ProductScrollSequence from './ProductScrollSequence.jsx';
-import RollingProductGrid from './CategoryScrollCards.jsx';
+import HomeProductShowcase from './HomeProductShowcase.jsx';
 import EditorialHeadline from './EditorialHeadline.jsx';
 import ActionButton from './ActionButton.jsx';
+import HomeBespoke from './HomeBespoke.jsx';
 
 const TITLE_LINES = [
   ['Explore', 'Our'],
@@ -13,6 +14,7 @@ const TITLE_LINES = [
 export default function Products({ onBespoke, detailScroll = false }) {
   return (
     <section id="products" className="section products" data-header-theme="light" aria-labelledby="products-title">
+      {!detailScroll ? <HomeProductShowcase items={products} /> : <>
       <div className="container">
         <header className="products__head">
           <div className="products__head-main">
@@ -35,10 +37,11 @@ export default function Products({ onBespoke, detailScroll = false }) {
           </div>
         </header>
 
-        {detailScroll ? <ProductScrollSequence items={products} /> : <RollingProductGrid items={products} />}
+        <ProductScrollSequence items={products} />
       </div>
+      </>}
 
-      <div className="container">
+      {!detailScroll ? <HomeBespoke onBespoke={onBespoke} /> : <div className="container">
         <aside className="bespoke reveal-on-scroll motion-card" aria-labelledby="bespoke-title">
           <div className="bespoke__copy">
             <p className="bespoke__eyebrow">Bespoke Manufacturing</p>
@@ -54,7 +57,7 @@ export default function Products({ onBespoke, detailScroll = false }) {
             Request a Quote
           </ActionButton>
         </aside>
-      </div>
+      </div>}
     </section>
   );
 }

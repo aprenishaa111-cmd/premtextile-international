@@ -1,68 +1,81 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import './intro-reveal.css';
 
 export default function Intro({ onImagesStart, onEnter }) {
-  const [leaving, setLeaving] = useState(false);
-  const leavingRef = useRef(false);
-  const finishedRef = useRef(false);
-  const imagesStartedRef = useRef(false);
-  const timers = useRef([]);
+  const root = useRef(null);
+  const callbacks = useRef({ onImagesStart, onEnter });
+  const skip = useRef(() => {});
+  callbacks.current = { onImagesStart, onEnter };
 
-  const startImages = () => {
-    if (imagesStartedRef.current) return;
-    imagesStartedRef.current = true;
-    onImagesStart();
-  };
-
-  const finish = () => {
-    if (finishedRef.current) return;
-    finishedRef.current = true;
-    startImages();
-    onEnter();
-  };
-
-  const enter = () => {
-    if (leavingRef.current) return;
-    leavingRef.current = true;
-    setLeaving(true);
-    timers.current.push(window.setTimeout(startImages, 650));
-    timers.current.push(window.setTimeout(finish, 820));
-  };
-
-  useEffect(() => {
-    const focusables = () => Array.from(document.querySelectorAll('.intro button:not([disabled])'));
-    const focusFrame = requestAnimationFrame(() => focusables()[0]?.focus());
-    const automatic = window.setTimeout(enter, 1750);
-    const hardFallback = window.setTimeout(finish, 3000);
-    const onKey = (event) => {
-      if (event.key === 'Escape') enter();
-      if (event.key !== 'Tab') return;
-      const items = focusables();
-      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1)?.focus(); }
-      else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0]?.focus(); }
+  useLayoutEffect(() => {
+    const el = root.current;
+    let finished = false, started = false;
+    const start = () => {
+      if (!started) { started = true; callbacks.current.onImagesStart(); }
     };
-    document.addEventListener('keydown', onKey);
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      start();
+      callbacks.current.onEnter();
+    };
+    skip.current = finish;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    const fallback = window.setTimeout(finish, 4000);
+    const button = el.querySelector('button');
+    button.focus({ preventScroll: true });
+    const key = event => {
+      if (event.key === 'Escape') { event.preventDefault(); finish(); }
+      if (event.key === 'Tab') { event.preventDefault(); button.focus(); }
+    };
+    const resize = () => finish();
+    document.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+
+    const ctx = gsap.context(() => {
+      const mark = el.querySelector('.intro-reveal__mark');
+      const frame = el.querySelector('.intro-reveal__photo');
+      const slices = el.querySelectorAll('.intro-reveal__slice');
+      const full = el.querySelector('.intro-reveal__full');
+      const target = document.querySelector('.site-header .nav_logo-img')?.getBoundingClientRect();
+      const source = mark.getBoundingClientRect();
+      const x = target ? target.left + target.width / 2 - source.left - source.width / 2 : -innerWidth * .4;
+      const y = target ? target.top + target.height / 2 - source.top - source.height / 2 : -innerHeight * .45;
+      const scale = target ? target.width / source.width : .25;
+      const tl = gsap.timeline({ onComplete: finish });
+      tl.set(full, { autoAlpha: 0 }, 0)
+        .fromTo(slices, { x: i => i % 2 ? 40 : -40, opacity: 0 }, {
+          x: 0, opacity: 1, duration: .68, stagger: .075, ease: 'power3.out'
+        }, .06)
+        .set(full, { autoAlpha: 1 }, .95)
+        .set(slices, { autoAlpha: 0 }, .95)
+        .to(mark, { x, y, scale, duration: .72, ease: 'power3.inOut' }, 1.08)
+        .fromTo(frame, { clipPath: 'inset(48% 48% 48% 48%)' }, {
+          clipPath: 'inset(0% 0% 0% 0%)', duration: .65, ease: 'power3.inOut'
+        }, 1.65)
+        .fromTo('.intro-reveal__photo img', { scale: 1.09 }, {
+          scale: 1, duration: .75, ease: 'power2.out'
+        }, 1.65)
+        .call(start, [], 2.23)
+        .to(el, { clipPath: 'inset(0 0 100% 0)', duration: .62, ease: 'power3.inOut' }, 2.23);
+    }, el);
     return () => {
-      cancelAnimationFrame(focusFrame);
-      window.clearTimeout(automatic);
-      window.clearTimeout(hardFallback);
-      timers.current.forEach(window.clearTimeout);
-      document.removeEventListener('keydown', onKey);
+      clearTimeout(fallback);
+      document.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      ctx.revert();
     };
   }, []);
 
-  return (
-    <div className={`intro${leaving ? ' is-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="Prem Textiles International introduction">
-      <div className="intro__frame" aria-hidden="true">
-        <img className="intro__frame-panel intro__frame-panel--left" src="/images/site/hero.jpg" alt="" />
-        <img className="intro__frame-panel intro__frame-panel--right" src="/images/site/hero.jpg" alt="" />
-      </div>
-      <div className="intro__mark" aria-hidden="true">
-        <img className="intro__logo intro__logo--base" src="/prem_logo_sharp_white.png" alt="" width="832" height="296" />
-        {[0, 1, 2, 3, 4].map((slice) => (
-          <img key={slice} className={`intro__logo intro__logo--slice intro__logo--slice-${slice + 1}`} src="/prem_logo_sharp_white.png" alt="" width="832" height="296" />
-        ))}
-      </div>
-      <button className="intro__skip" onClick={enter} type="button">Skip</button>
+  return <div className="intro-reveal" ref={root} role="dialog" aria-modal="true" aria-label="Prem Textiles International introduction">
+    <div className="intro-reveal__photo" aria-hidden="true"><img src="/images/site/hero.jpg" alt="" /></div>
+    <div className="intro-reveal__mark" aria-hidden="true">
+      {[0, 1, 2].map(i => <div key={i} className="intro-reveal__slice">
+        <img src="/prem_logo_sharp_white.png" alt="" />
+      </div>)}
+      <img className="intro-reveal__full" src="/prem_logo_sharp_white.png" alt="" />
     </div>
-  );
+    <button className="intro-reveal__skip" type="button" onClick={() => skip.current()}>Skip</button>
+  </div>;
 }

@@ -12,8 +12,10 @@ import './styles/footer.css';
 import './styles/editorial-pages.css';
 import './styles/editorial-polish.css';
 import './styles/typography-refinement.css';
+import './styles/actions.css';
 
 import App from './App.jsx';
+import './styles/type-system.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

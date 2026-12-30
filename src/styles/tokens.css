@@ -29,8 +29,15 @@
   --cotton-10: rgba(247, 244, 238, 0.1);
 
   /* Typography */
-  --font-display: 'Castoro', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Anek Latin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: Georgia, serif;
+  --font-body: "Inter", sans-serif;
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
+  --body-size: 19px;
+  --body-leading: 1.7;
+  --body-tracking: normal;
+  --body-ink: #171717;
+  --body-measure: 65ch;
 
   /* Layout */
   --gutter: clamp(20px, 4.4vw, 72px);
@@ -46,8 +53,13 @@
   --focus-ring: var(--terracotta);
 }
 
+@media (min-width: 761px) and (max-width: 1024px) {
+  :root { --body-size: 18px; }
+}
+
 @media (max-width: 760px) {
   :root {
+    --body-size: 17px;
     --pill-h: 52px;
     --header-h: 84px;
   }

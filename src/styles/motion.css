@@ -6,31 +6,6 @@
 .motion-card:hover { transform: translateY(-4px); }
 .motion-card:active, .btn:active { transform: scale(.985); }
 
-.intro { position: fixed; inset: 0; z-index: 700; display: grid; place-items: center; overflow: hidden; background: #121313; color: #f7f4ee; }
-.intro__frame { position: absolute; top: 50%; left: 50%; width: min(58vw, 720px); height: clamp(130px, 24vh, 260px); overflow: hidden; transform: translate(-50%, -50%); }
-.intro__frame-panel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.intro__frame-panel--left { clip-path: inset(0 50% 0 0); transform: scaleX(.04); transform-origin: right center; animation: frame-open 720ms 720ms var(--ease-enter) both; }
-.intro__frame-panel--right { clip-path: inset(0 0 0 50%); transform: scaleX(.04); transform-origin: left center; animation: frame-open 720ms 720ms var(--ease-enter) both; }
-.intro__mark { position: relative; display: grid; place-items: center; width: min(68vw, 630px); aspect-ratio: 832 / 296; --intro-target-x: 155px; --intro-target-scale: .22; }
-.intro__mark { z-index: 1; }
-.intro__logo { position: absolute; display: block; width: 100%; height: auto; }
-.intro__logo--base { opacity: .06; }
-.intro__logo--slice { opacity: 0; animation: logo-slice-lock 660ms var(--ease-enter) both; }
-.intro__logo--slice-1 { clip-path: inset(0 80% 0 0); transform: translateX(-38px); animation-delay: 60ms; }
-.intro__logo--slice-2 { clip-path: inset(0 60% 0 20%); transform: translateX(25px); animation-delay: 130ms; }
-.intro__logo--slice-3 { clip-path: inset(0 40% 0 40%); transform: translateX(-18px); animation-delay: 200ms; }
-.intro__logo--slice-4 { clip-path: inset(0 20% 0 60%); transform: translateX(32px); animation-delay: 270ms; }
-.intro__logo--slice-5 { clip-path: inset(0 0 0 80%); transform: translateX(-24px); animation-delay: 340ms; }
-.intro__skip { position: absolute; top: 25px; right: max(28px, 5vw); padding: 10px 0; color: #d8cbb5; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-.intro.is-leaving { pointer-events: none; animation: intro-lift 650ms cubic-bezier(.72,0,.28,1) forwards; }
-.intro.is-leaving .intro__mark { animation: intro-mark-travel 650ms cubic-bezier(.72,0,.28,1) forwards; }
-.intro.is-leaving .intro__skip { opacity: 0; transition: opacity 160ms ease; }
-@keyframes logo-slice-lock { 0% { opacity: 0; transform: translateX(var(--slice-x, 28px)); } 65% { opacity: 1; } 100% { opacity: 1; transform: translateX(0); } }
-@keyframes frame-open { to { transform: scaleX(1); } }
-@keyframes intro-lift { to { opacity: 0; transform: translateY(-100%); } }
-@keyframes intro-mark-travel { to { opacity: 0; transform: translate(calc(-50vw + var(--intro-target-x)), calc(-50vh + 55px)) scale(var(--intro-target-scale)); } }
-@media (max-width: 600px) { .intro__mark { width: 75vw; --intro-target-x: 78px; --intro-target-scale: .34; } .intro__skip { top: 17px; right: 22px; } }
-
 .link-reveal { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; overflow: hidden; background: var(--charcoal); opacity: 0; pointer-events: none; }
 .link-reveal--cover { opacity: 1; animation: curtain-in 100ms ease-out both; }
 .link-reveal__frame { position: absolute; top: 50%; left: 50%; width: min(58vw, 720px); height: clamp(140px, 25vh, 280px); overflow: hidden; transform: translate(-50%, -50%); }
@@ -47,10 +22,5 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
   .reveal-on-scroll, .reveal-on-scroll.is-reveal-pending:not(.is-revealed) { opacity: 1 !important; transform: none !important; }
-  .intro__logo--slice, .intro__mark, .intro__frame-panel, .intro.is-leaving, .link-reveal, .link-reveal__logo, .link-reveal__image { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .link-reveal, .link-reveal__logo, .link-reveal__image { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
 }
-
-/* Keep the brand mark legible while the photograph opens behind it. */
-.intro__mark { isolation: isolate; }
-.intro__mark::before { content: ''; position: absolute; inset: 8% -5%; background: #121313; z-index: -1; border-radius: 2px; }
-.intro__skip { z-index: 3; }

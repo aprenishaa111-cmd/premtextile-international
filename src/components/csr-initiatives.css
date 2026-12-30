@@ -1,0 +1,87 @@
+.csr-story .ci-showcase {
+  background: #e6dac7;
+  padding-block: clamp(36px, 4.5vw, 70px);
+}
+.ci-panels {
+  display: flex;
+  gap: 10px;
+  height: 440px;
+  margin-top: clamp(20px, 2.5vw, 38px);
+}
+.ci-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 0%;
+  min-width: clamp(135px, 16vw, 220px);
+  background: #292a24;
+  color: #F5F1E8;
+}
+.ci-panel.is-active { flex-grow: 4; }
+.ci-panel > img, .ci-panel::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ci-panel > img {
+  object-fit: cover;
+  object-position: center center;
+  transform: none;
+  z-index: -2;
+}
+.ci-panel:nth-child(1) > img { object-position: center 35%; }
+.ci-panel:nth-child(2) > img { object-position: center top; }
+.ci-panel:nth-child(2).is-active > img { object-fit: contain; }
+.ci-panel:nth-child(3) > img { object-position: center center; }
+.ci-panel::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(to top, rgba(18,19,19,.83), rgba(18,19,19,.36) 32%, transparent 66%);
+  pointer-events: none;
+}
+.ci-panel__text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(16px, 2vw, 30px);
+  pointer-events: none;
+}
+.csr-story .ci-panel h3 {
+  font: 400 clamp(1.4rem, 2.3vw, 2.3rem)/1.15 var(--font-heading);
+  color: #F5F1E8;
+  margin: 0;
+}
+.ci-panel__copy {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(12px);
+  max-height: 0;
+  overflow: hidden;
+}
+.ci-panel.is-active .ci-panel__copy { max-height: 260px; }
+.ci-panel.is-active .ci-panel__copy p { padding-top: 10px; }
+#root .csr-story .ci-panel__copy p {
+  color: #F5F1E8;
+  margin: 0;
+  font: 400 17px/1.6 var(--font-body);
+}
+.ci-panel__control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ci-panel__control:focus-visible { outline: 2px solid #F5F1E8; outline-offset: -5px; }
+@media (max-width: 700px) {
+  .ci-panels { flex-direction: column; height: auto; }
+  .ci-panel { flex: none; width: 100%; height: 76px; min-width: 0; }
+  .ci-panel.is-active { height: 320px; }
+  .ci-panel__text { padding: 14px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-panel.is-active .ci-panel__copy { clip-path: none; transform: none; }
+}

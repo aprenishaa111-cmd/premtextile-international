@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
 import Products from './components/Products.jsx';
+import ProductsEditorial from './components/ProductsEditorial.jsx';
 import Infrastructure from './components/Infrastructure.jsx';
 import Certifications from './components/Certifications.jsx';
 import Sustainability from './components/Sustainability.jsx';
@@ -41,6 +43,19 @@ export default function App() {
   const enquiryId = useRef(0);
 
   useScrollReveal(route.path);
+
+  useEffect(() => {
+    let frame = 0;
+    let mounted = true;
+    const refresh = () => {
+      if (!mounted) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    refresh();
+    document.fonts?.ready.then(refresh);
+    return () => { mounted = false; cancelAnimationFrame(frame); };
+  }, [route.path]);
 
   const clearReveal = useCallback(() => {
     cycle.current += 1;
@@ -122,7 +137,7 @@ export default function App() {
     case 'about': page = <About />; break;
     case 'products': page = route.category
       ? <CollectionPage category={route.category} onEnquire={enquire} />
-      : <Products detailScroll onBespoke={() => enquire('Custom Orders & Private Label')} />; break;
+      : <ProductsEditorial onBespoke={() => enquire('Custom Orders & Private Label')} />; break;
     case 'infrastructure': page = <Infrastructure />; break;
     case 'clientele': page = <ClientelePage />; break;
     case 'csr': page = <CsrPage />; break;

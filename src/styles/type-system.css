@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Sections can change the reading colour without changing the brand palette. */
+[data-header-theme="light"], .csr-health--light-contrast {
+  --body-ink: #171717;
+}
+[data-header-theme="dark"], .source-section--dark, .careers-culture, .careers-apply-section {
+  --body-ink: #F5F2EB;
+}
+.csr-story .csr-health.csr-health--light-contrast { --body-ink: #171717; }
+.ci-panel { --body-ink: #F5F2EB; }
+
+body { font-family: var(--font-body); }
+:where(h1,h2,h3,h4,h5,h6) { letter-spacing: normal; }
+
+/* Preserve display text, counters, labels and validation messages. */
+#root :is(main, .prem-stair-footer) p:not(:where(
+  .sr-only, .eyebrow, .hero__since, .home-story__question, .psf-location,
+  .products__count, .global-reach__count, .infra-sheet__value,
+  [class*="label"], [class*="kicker"], [class*="number"], [class*="error"],
+  [class*="caption"], [class*="eyebrow"], [role="status"], .psf-bottom p
+)) {
+  /* Shared reading scale takes precedence over older section-specific copy rules. */
+  font-family: var(--font-body) !important;
+  font-size: var(--body-size) !important;
+  font-weight: 400 !important;
+  line-height: var(--body-leading) !important;
+  letter-spacing: var(--body-tracking) !important;
+  color: var(--body-ink) !important;
+  max-width: var(--body-measure);
+}
+#root :is(main, .prem-stair-footer) :is(
+  .hero__description, .source-lead, .infra__lede, .contact__note,
+  .products__note, .careers-intro__lead, .contact-mast-copy
+) {
+  font-weight: 400;
+}
+.site main .hero__description { margin-inline: auto; text-align: center; }
+#root :is(main, .prem-stair-footer) :where(h1,h2,h3,h4) + p:not(:where(
+  .hero__description, [class*="label"], [class*="kicker"]
+)) {
+  margin-block-start: .75em;
+}
+
+/* UI controls use the same face, with a stronger weight than reading text. */
+#root :is(button, input, select, textarea, label, .floating-menu__entry > a, .floating-menu__sub a, .psf-nav a):not(:where(
+  [role="tab"], .ec-accordion button
+)) {
+  font-family: var(--font-body);
+}
+#root :is(button, label, .btn, .floating-menu__entry > a, .floating-menu__sub a):not([role="tab"]) {
+  font-weight: 600;
+}
+#root .gallery__panel .gallery__panel-copy {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}

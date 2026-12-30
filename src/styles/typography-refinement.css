@@ -86,3 +86,58 @@ main > .about .about__quote { border: 0; padding: 0; }
 main > .about .about__copy { border: 0; padding-top: 0; }
 main > .about .about__blend { border: 0; padding-left: 0; }
 .ec-csr__summary h2 { margin-top: 0; }
+
+/* Primary editorial titles share the Home display scale. */
+main > :not(.hero) :is(h1, .about__title, .products__title, .contact__title, .ec-title) {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 5.3vw, 76px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+@media (max-width: 760px) {
+  main > :not(.hero) :is(h1, .about__title, .products__title, .contact__title, .ec-title) {
+    font-size: clamp(40px, 8vw, 58px);
+    line-height: 1;
+  }
+}
+
+/* Shared serif hierarchy. Keep the existing compositions and motion targets. */
+.site main :is(h1,h2,h3,h4):not(.sr-only),
+.site .prem-stair-footer :is(h2,h3) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+  font-kerning: normal;
+}
+.site main h1:not(.sr-only) { font-size: clamp(2.75rem,5.3vw,5rem); }
+.site main .hero .hero__title:not(.sr-only) { font-size: clamp(2rem,4.65vw,5rem); }
+.site main h2:not(.sr-only) { font-size: clamp(2.75rem,4vw,3.75rem); }
+.site main h3:not(.sr-only) { font-size: clamp(1.625rem,2.2vw,2rem); }
+.site main .infra-sheet__content h2:not(.sr-only) { font-size: clamp(2rem,3.5vw,3rem); }
+.site main .infra-sheet__metric h2:not(.sr-only) { font-size: clamp(1.625rem,2.1vw,1.875rem); }
+.site main .home-story__answer:not(.sr-only) { font-size: clamp(2rem,3.3vw,3rem); }
+.site main p:not(.sr-only):not(:where(
+  .eyebrow, .source-label, .ec-label, [class*="label"], [class*="kicker"],
+  .infra-sheet__value, .global-reach__count, .products__count p
+)) {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.125rem,1.3vw,1.25rem);
+  line-height: 1.6;
+}
+.site main :is(.infra-sheet__number,.infra-sheet__value strong,.source-stats strong,.client-story__stat strong) {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+.site main .hero__wordmark { letter-spacing: -.045em; }
+.site main :is(.csr-story__letter,.csr-story__word,.about-char-mask,.infra-sheet__title-mask) {
+  padding-block: .12em;
+  margin-block: -.12em;
+}
+.site .prem-stair-footer .psf-nav a { font-size: clamp(1rem,1.25vw,1.125rem); }
+@media (max-width: 760px) {
+  .site main .hero .hero__title:not(.sr-only) { font-size: clamp(2.5rem,8vw,4rem); }
+  .site main h2:not(.sr-only) { font-size: clamp(1.9rem,7vw,2.75rem); }
+}
